@@ -26,6 +26,8 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
 
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
     html, body {
       background-color: var(--black);
       color: var(--white);
@@ -1014,6 +1016,167 @@
       background: linear-gradient(to right, transparent, rgba(37,99,235,0.25), transparent);
     }
 
+    /* ── PRICING ────────────────────────────────────── */
+    .pricing-section {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+    }
+    .pricing-header { margin-bottom: 3.5rem; }
+    .pricing-header h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .pricing-header p { font-size: 1rem; color: var(--neutral-lighter); }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .pricing-card {
+      border-radius: 20px;
+      padding: 2rem;
+      border: 1px solid rgba(255,255,255,0.07);
+      background: rgba(255,255,255,0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      position: relative;
+    }
+    .pricing-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      border-color: rgba(59,130,246,0.25);
+    }
+    .pricing-card.featured {
+      background: rgba(59,130,246,0.1);
+      border-color: rgba(59,130,246,0.4);
+      transform: scale(1.03);
+    }
+    .pricing-card.featured:hover {
+      transform: scale(1.03) translateY(-4px);
+      box-shadow: 0 24px 60px rgba(59,130,246,0.25);
+    }
+    .pricing-popular {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--purple);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0.25rem 1rem;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+    .pricing-tier { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--purple); }
+    .pricing-price { font-size: 2.8rem; font-weight: 800; line-height: 1; letter-spacing: -1px; }
+    .pricing-price span { font-size: 1rem; font-weight: 500; color: var(--neutral-lighter); letter-spacing: 0; }
+    .pricing-desc { font-size: 0.875rem; color: var(--neutral-lighter); }
+    .pricing-divider { height: 1px; background: rgba(255,255,255,0.07); }
+    .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .pricing-features li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.875rem; }
+    .pricing-features li::before { content: '✓'; color: var(--purple); font-weight: 700; flex-shrink: 0; }
+    .pricing-features li.muted { color: var(--neutral-lighter); }
+    .pricing-features li.muted::before { color: var(--neutral-lighter); content: '–'; }
+    .pricing-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.75rem 1.5rem;
+      border-radius: 100px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: auto;
+    }
+    .pricing-cta-btn.solid { background: var(--purple); color: #fff; }
+    .pricing-cta-btn.solid:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(59,130,246,0.4); }
+    .pricing-cta-btn.outline { border: 1px solid rgba(255,255,255,0.15); color: var(--white); }
+    .pricing-cta-btn.outline:hover { border-color: rgba(59,130,246,0.4); transform: translateY(-2px); }
+    [data-theme="light"] .pricing-card { background: rgba(255,255,255,0.7); border-color: rgba(59,130,246,0.12); }
+    [data-theme="light"] .pricing-card.featured { background: rgba(37,99,235,0.08); border-color: rgba(37,99,235,0.35); }
+    [data-theme="light"] .pricing-divider { background: rgba(0,0,0,0.07); }
+    [data-theme="light"] .pricing-cta-btn.outline { border-color: rgba(37,99,235,0.3); }
+
+    /* ── ABOUT ───────────────────────────────────────── */
+    .about-section {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-text .section-label { margin-bottom: 1rem; }
+    .about-text h2 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+    }
+    .about-text p { font-size: 0.95rem; color: var(--neutral-lighter); line-height: 1.75; margin-bottom: 1rem; }
+    .about-values { display: flex; flex-direction: column; gap: 1rem; }
+    .value-card {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      padding: 1.25rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.05);
+      background: rgba(255,255,255,0.02);
+      transition: background 0.25s, border-color 0.25s, transform 0.25s;
+    }
+    .value-card:hover {
+      background: rgba(59,130,246,0.06);
+      border-color: rgba(59,130,246,0.2);
+      transform: translateX(4px);
+    }
+    .value-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: rgba(59,130,246,0.15);
+      border: 1px solid rgba(59,130,246,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .value-title { font-size: 0.9rem; font-weight: 700; color: var(--white); margin-bottom: 0.25rem; }
+    .value-desc { font-size: 0.825rem; color: var(--neutral-lighter); line-height: 1.6; }
+    [data-theme="light"] .value-card { background: rgba(255,255,255,0.7); border-color: rgba(59,130,246,0.1); }
+    [data-theme="light"] .value-card:hover { background: rgba(255,255,255,0.95); border-color: rgba(59,130,246,0.3); }
+
+    @media (max-width: 768px) {
+      .pricing-grid { grid-template-columns: 1fr; }
+      .pricing-card.featured { transform: none; }
+      .pricing-card.featured:hover { transform: translateY(-4px); }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .pricing-section, .about-section { padding: 3.5rem 1.25rem; }
+    }
+    @media (max-width: 480px) {
+      .pricing-section, .about-section { padding: 3rem 1rem; }
+      .pricing-price { font-size: 2.2rem; }
+    }
+
     /* ── HAMBURGER ──────────────────────────────────── */
     .nav-hamburger {
       display: none;
@@ -1174,10 +1337,10 @@
   <nav id="navbar">
     <div class="nav-logo">Yel<span>dra</span></div>
     <ul class="nav-links">
-      <li><a href="#">Features</a></li>
-      <li><a href="#">Pricing</a></li>
-      <li><a href="#">About</a></li>
-      <li><a href="#">Blog</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#features">Blog</a></li>
     </ul>
     <div class="nav-right" style="display:flex;align-items:center;gap:0.75rem;">
       <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
@@ -1190,11 +1353,11 @@
 
   <!-- MOBILE MENU -->
   <div class="mobile-menu" id="mobile-menu">
-    <a href="#" onclick="closeMobileMenu()">Features</a>
-    <a href="#" onclick="closeMobileMenu()">Pricing</a>
-    <a href="#" onclick="closeMobileMenu()">About</a>
-    <a href="#" onclick="closeMobileMenu()">Blog</a>
-    <a href="#" class="mobile-cta" onclick="closeMobileMenu()">Get Started →</a>
+    <a href="#features" onclick="closeMobileMenu()">Features</a>
+    <a href="#pricing" onclick="closeMobileMenu()">Pricing</a>
+    <a href="#about" onclick="closeMobileMenu()">About</a>
+    <a href="#features" onclick="closeMobileMenu()">Blog</a>
+    <a href="#pricing" class="mobile-cta" onclick="closeMobileMenu()">Get Started →</a>
   </div>
 
   <!-- HERO -->
@@ -1277,8 +1440,8 @@
 
   <div class="section-divider"></div>
 
-  <!-- STEPS -->
-  <div class="steps-section">
+  <!-- STEPS / FEATURES -->
+  <div class="steps-section" id="features">
     <div class="steps-header reveal">
       <div class="section-label">How It Works</div>
       <h2>Three steps to transform your business</h2>
@@ -1335,6 +1498,106 @@
       <a href="#" class="card-cta">Learn More →</a>
     </div>
   </div>
+
+  <div class="section-divider"></div>
+
+  <!-- PRICING -->
+  <section id="pricing" class="pricing-section">
+    <div class="pricing-header reveal">
+      <div class="section-label">Pricing</div>
+      <h2>Simple, transparent pricing</h2>
+      <p>Start free, scale as your business grows. No hidden fees.</p>
+    </div>
+    <div class="pricing-grid">
+
+      <div class="pricing-card reveal delay-1">
+        <div class="pricing-tier">Starter</div>
+        <div class="pricing-price">$0<span> /mo</span></div>
+        <div class="pricing-desc">Perfect for freelancers getting started.</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li>1 connected integration</li>
+          <li>Basic revenue dashboard</li>
+          <li>Monthly reports (PDF)</li>
+          <li class="muted">AI-powered recommendations</li>
+          <li class="muted">Multi-client workspace</li>
+          <li class="muted">Priority support</li>
+        </ul>
+        <a href="#" class="pricing-cta-btn outline">Get Started Free →</a>
+      </div>
+
+      <div class="pricing-card featured reveal delay-2">
+        <div class="pricing-popular">Most Popular</div>
+        <div class="pricing-tier">Pro</div>
+        <div class="pricing-price">$49<span> /mo</span></div>
+        <div class="pricing-desc">For serious entrepreneurs who want to grow fast.</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li>Unlimited integrations</li>
+          <li>Real-time revenue dashboard</li>
+          <li>Automated weekly & monthly reports</li>
+          <li>AI-powered recommendations</li>
+          <li>Up to 5 clients</li>
+          <li class="muted">Priority support</li>
+        </ul>
+        <a href="#" class="pricing-cta-btn solid">Start Pro Trial →</a>
+      </div>
+
+      <div class="pricing-card reveal delay-3">
+        <div class="pricing-tier">Enterprise</div>
+        <div class="pricing-price">Custom</div>
+        <div class="pricing-desc">For agencies and coaching businesses managing many clients.</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li>Everything in Pro</li>
+          <li>Unlimited clients</li>
+          <li>White-label reports</li>
+          <li>Dedicated account manager</li>
+          <li>Custom integrations</li>
+          <li>Priority support & SLA</li>
+        </ul>
+        <a href="#" class="pricing-cta-btn outline">Contact Sales →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ABOUT -->
+  <section id="about" class="about-section">
+    <div class="about-grid">
+      <div class="about-text reveal-left">
+        <div class="section-label">About</div>
+        <h2>Built for the next generation of business owners</h2>
+        <p>Yeldra was founded in 2024 with a simple belief: every entrepreneur deserves enterprise-grade financial intelligence — without the enterprise price tag or complexity.</p>
+        <p>We've seen too many talented freelancers, coaches, and independent consultants make decisions in the dark. Yeldra brings clarity to your numbers so you can focus on what you do best.</p>
+      </div>
+      <div class="about-values">
+        <div class="value-card reveal delay-1">
+          <div class="value-icon">🎯</div>
+          <div>
+            <div class="value-title">Clarity First</div>
+            <div class="value-desc">We turn complex financial data into clear, actionable insights you can act on immediately — no accounting degree required.</div>
+          </div>
+        </div>
+        <div class="value-card reveal delay-2">
+          <div class="value-icon">⚡</div>
+          <div>
+            <div class="value-title">Built for Speed</div>
+            <div class="value-desc">Yeldra connects to your existing tools in minutes. Real-time data means real-time decisions — no more waiting for end-of-month reports.</div>
+          </div>
+        </div>
+        <div class="value-card reveal delay-3">
+          <div class="value-icon">🔒</div>
+          <div>
+            <div class="value-title">Privacy by Design</div>
+            <div class="value-desc">Your financial data is yours. We never sell data or use it for advertising. Bank-grade encryption keeps everything secure.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <div class="section-divider"></div>
 
